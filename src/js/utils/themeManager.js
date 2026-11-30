@@ -36,7 +36,7 @@ const themesMap = new Map([
     channelBgImgTint: 'rgba(7, 1, 41, 0.5)',
     notFoundBgImg: 'url(images/404-background-dark.jpg)',
     notFoundBgImgTint: 'rgba(22, 18, 47, 0.8)',
-    
+
     logoGlow: 'drop-shadow(1px 1px 0 rgba(244, 245, 193, 0.2))drop-shadow(-1px -1px 0 rgba(145, 145, 132, 0.2))drop-shadow(0 0 25px rgba(255, 255, 255, 0.5))',
     logoGlowHover: 'drop-shadow(1px 1px 0 rgba(244, 245, 193, 0.5))drop-shadow(-1px -1px 0 rgba(145, 145, 132, 0.5))drop-shadow(0 0 25px rgba(255, 255, 255, 0.9))',
     searchIcon: 'url(images/search-icon-dark.svg)',
@@ -44,7 +44,7 @@ const themesMap = new Map([
     followBtn: 'url(images/follow-icon-dark.png)',
     subscribeBtn: 'url(images/subscribe-button-dark.svg)',
     crowdIcon: 'url(images/multi-people-dark-50.png)',
-    streamsNotFound:'url(images/streams-not-found-50-light.png)',
+    streamsNotFound: 'url(images/streams-not-found-50-light.png)',
   }],
   ["light", {
     mainBg: '#FFFFFF',
@@ -84,7 +84,7 @@ const themesMap = new Map([
     followBtn: 'url(images/follow-icon-light.png)',
     subscribeBtn: 'url(images/subscribe-button-light.svg)',
     crowdIcon: 'url(images/multi-people-light-50.png)',
-    streamsNotFound:'url(images/streams-not-found-50-dark.png)',
+    streamsNotFound: 'url(images/streams-not-found-50-dark.png)',
   }]
 ]);
 
@@ -143,7 +143,7 @@ export const updateTheme = (themeId) => {
   document.documentElement.style.setProperty('--theme-subscribe-button', subscribeBtn);
   document.documentElement.style.setProperty('--theme-crowd-icon', crowdIcon);
   document.documentElement.style.setProperty('--theme-icon-streams-not-found', streamsNotFound);
-  
+
   return themeId;
 }
 

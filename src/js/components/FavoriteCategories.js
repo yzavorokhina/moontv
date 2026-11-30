@@ -32,7 +32,7 @@ export default function FavoriteCategories({ db, context }) {
     <>
       <div className="favourite-categories">
         <div className="favourite-categories-title">
-          <h2>{getElementByLang("home-page-header", context.currentLang) || "Избранные категории"}</h2>
+          <h2>{getElementByLang("homePageHeader", context.currentLang) || "Избранные категории"}</h2>
         </div>
         {renderCards().map(data => (
           <div className="favourite-category-container">

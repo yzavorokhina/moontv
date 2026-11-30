@@ -1,6 +1,7 @@
 import Chat from './Chat';
+import { getElementByLang } from '../utils/langManager';
 
-export default function Stream({ streamData, channelData }) {
+export default function Stream({ streamData, channelData, context }) {
 
     return (
         <>
@@ -24,23 +25,25 @@ export default function Stream({ streamData, channelData }) {
                         </div>
                         <div className="stream-statistic">
                             <div className="live-watchers">
-                                <h5>В эфире</h5>
+                                <h5>
+                                    {getElementByLang("streamLiveWatchers", context.currentLang) || "В эфире"}
+
+                                </h5>
                                 <span>&#11044;</span>
                                 <div className="viewer-count">
                                     <span id="current-viewers">{streamData.audience}</span>
                                 </div>
                             </div>
                             <div className="buttons-row">
-                                <button className="follow-button">Отслеживать</button>
-                                <button className="subscribe-button">Подписаться</button>
+                                <button className="follow-button">{getElementByLang("followButton", context.currentLang) || "Отслеживать"}</button>
+                                <button className="subscribe-button">{getElementByLang("subscribeButton", context.currentLang) || "Подписаться"}</button>
                                 <span id="ageRating" className="age-rating">{streamData.ageRate}+</span>
                             </div>
                         </div>
                     </div>
                 </div>
-
                 <div className="chat">
-                    <Chat />
+                    <Chat context={context}/>
                 </div>
             </div>
         </>

@@ -1,6 +1,7 @@
 import ClipsCards from './ClipsCards';
+import { getElementByLang } from '../utils/langManager';
 
-export default function ClipsCardsLine({ db, title, channelId, showAll, showOnPage }) {
+export default function ClipsCardsLine({ db, title, channelId, showAll, showOnPage, context }) {
 
     const getTitleClassName = () => {
         if (showOnPage && showOnPage === 4) {
@@ -35,7 +36,7 @@ export default function ClipsCardsLine({ db, title, channelId, showAll, showOnPa
                     </div>
                     <div className="show-all-categories">
                         <a href="#" className="arrowed">
-                            Показать все
+                            {getElementByLang("dividerLineShowAllCategories", context.currentLang) || "Показать все"}
                             {/* <!-- License: MIT. Made by Shopify: https://github.com/Shopify/polaris --> */}
                             <svg className="show-all-arrow" width="24px" height="24px" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -48,14 +49,14 @@ export default function ClipsCardsLine({ db, title, channelId, showAll, showOnPa
                 </div>
 
                 <div className="clips-row">
-                    <ClipsCards db={db} channelId={channelId} showAll={showAll} showOnPage={showOnPage} />
+                    <ClipsCards db={db} channelId={channelId} showAll={showAll} showOnPage={showOnPage} context={context}/>
                 </div>
 
                 <div className={getDividerClassName()}>
                     <div className="divider-line"></div>
                     <button className="divider-button">
                         <a href="#" className="arrowed">
-                            Показать все
+                            {getElementByLang("dividerLineShowAllCategories", context.currentLang) || "Показать все"}
                             {/* <!-- License: MIT. Made by Shopify: https://github.com/Shopify/polaris --> */}
                             <svg className="show-all-arrow" width="24px" height="24px" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">

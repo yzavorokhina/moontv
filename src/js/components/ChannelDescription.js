@@ -1,4 +1,14 @@
-export default function ChannelDescription({ db, streamId, channelData }) {
+import { getElementByLang } from '../utils/langManager';
+import { useEffect } from 'react';
+import { setCurrentLang } from '../utils/langManager';
+
+export default function ChannelDescription({ db, streamId, channelData, context }) {
+
+    useEffect(() => {
+        const { setLang } = context;
+        const currentLangName = setCurrentLang();
+        setLang(currentLangName);
+    }, []);
 
     return (
         <>
@@ -7,15 +17,25 @@ export default function ChannelDescription({ db, streamId, channelData }) {
                     <div className="channel-horizontal-menu">
                         <nav className="channel-menu">
                             <ul>
-                                <li className="channel-menu-first-button">Главная</li>
-                                <li><a href="#">Описание</a></li>
-                                <li><a href="#">Расписание</a></li>
-                                <li><a href="#">Видео</a></li>
-                                <li><a href="#">Чат</a></li>
+                                <li className="channel-menu-first-button">
+                                    {getElementByLang("channelMenuButton1", context.currentLang) || "Главная"}
+                                </li>
+                                <li><a href="#">
+                                    {getElementByLang("channelMenuButton2", context.currentLang) || "Описание"}
+                                </a></li>
+                                <li><a href="#">
+                                    {getElementByLang("channelMenuButton3", context.currentLang) || "Расписание"}
+                                </a></li>
+                                <li><a href="#">
+                                    {getElementByLang("channelMenuButton4", context.currentLang) || "Видео"}
+                                </a></li>
+                                <li><a href="#">
+                                    {getElementByLang("channelMenuButton5", context.currentLang) || "Чат"}
+                                </a></li>
                             </ul>
                         </nav>
                         <span className="follower-count">
-                            9,3 тыс. отслеживающих
+                            12 301  {getElementByLang("followersCount", context.currentLang) || "отслеживающих"}
                         </span>
                     </div>
                 </div>
@@ -23,10 +43,7 @@ export default function ChannelDescription({ db, streamId, channelData }) {
                 <div className="about">
                     <div className="info-about">
                         <h5> {channelData.name}</h5>
-                        <span>На данном канале транслируются записи о разработке игр:</span>
-                        <span>От появления концепции до пошаговой реализации онлайн вместе со зрителями</span>
-                        <span>Применяются различные подходы разработки, информация от авторов книг данной тематики,</span>
-                        <span>а также возможности совершенствования и развития идей с помощью ИИ</span>
+                        <span>{channelData.description}</span>
                     </div>
                     <div className="info-links">
 

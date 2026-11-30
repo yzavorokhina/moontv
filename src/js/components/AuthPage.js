@@ -68,9 +68,9 @@ export default function AuthPage({ context }) {
                 <div className="form">
                     <form id="loginForm" action="" method="POST" onSubmit={handleOnSubmit}>
                         <a href="./index.html" className="auth_logo mx-auto">
-                            <img src="./images/logo-moon-auth-page.png" alt="bootstrap-logo" />
+                            <img src="./images/logo-moon-auth-page.png" alt="logo" />
                         </a>
-                        <h1>{getElementByLang("auth-header", context.currentLang) || "Вход на Moon TV"}</h1>
+                        <h1>{getElementByLang("authHeader", context.currentLang) || "Вход на Moon TV"}</h1>
                         <div className="form-floating">
                             <input type="email" name="email" placeholder="Email" required maxLength="60" />
                             {/* <span className="error-email">Please provide a valid email</span> */}
@@ -79,14 +79,14 @@ export default function AuthPage({ context }) {
                             <input type="password" name="password" placeholder="Password" required maxLength="60" />
                             {/* <span className="error-password">Please provide a valid password</span> */}
                         </div>
-                        <button type="submit" className="button-1">{getElementByLang("auth-button-1", context.currentLang) || "Войти"}</button>
-                        <button type="submit" className="button-2">{getElementByLang("auth-button-2", context.currentLang) || "Создать аккаунт"}</button>
+                        <button type="submit" className="button-1">{getElementByLang("authButton1", context.currentLang) || "Войти"}</button>
+                        <button type="submit" className="button-2">{getElementByLang("authButton2", context.currentLang) || "Создать аккаунт"}</button>
                         <div className="form-check">
-                            <a href="#" className="forgot-password">{getElementByLang("auth-forgot-password", context.currentLang) || "Забыли пароль?"}</a>
+                            <a href="#" className="forgot-password">{getElementByLang("authForgotPassword", context.currentLang) || "Забыли пароль?"}</a>
                         </div>
                         <p className="log-in-via">
                             &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
-                            {getElementByLang("auth-log-in-via", context.currentLang) || "Войти через"}
+                            {getElementByLang("authLogInVia", context.currentLang) || "Войти через"}
                             &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
                         </p>
                         <button type="submit" className="button-3">
@@ -95,7 +95,7 @@ export default function AuthPage({ context }) {
                                     <img src="./images/mini-icons-vk-square.svg" alt="social-button" className="vk-id-button" />
                                 </a>
                             </div>
-                            {getElementByLang("auth-button-3", context.currentLang) || "Войти через VK ID"}
+                            {getElementByLang("authButton3", context.currentLang) || "Войти через VK ID"}
                         </button>
                         <div className="links">
                             <a href="https://vkvideo.ru/@channel" target="_blank" rel="noopenerer noreferrer">

@@ -1,4 +1,4 @@
-.notification {
+.notification-advertisement {
     position: fixed;
     z-index: 1000;
     bottom: 0;
@@ -29,14 +29,16 @@
     height: 48px;
 }
 
-.notification h4 {
+.notification-advertisement h4 {
     color: var(--theme-font-primary, #FFFFFF);
     font-size: 16px;
     letter-spacing: 0.5;
     font-weight: 400;
+    padding: 0;
+    margin: 0;
 }
 
-.notification button {
+.notification-advertisement button {
     width: 176px;
     height: 34px;
     border: none;
@@ -48,19 +50,19 @@
     font-weight: 500;
 }
 
-.notification .btn-close {
+.notification-advertisement .btn-close {
     width: 28px;
     height: 28px;
     color: rgba(52, 49, 72, 0.5);
     box-shadow: 0 3px 5px rgba(0, 151, 211, 0.2);
 }
 
-.notification .btn-close:hover {
+.notification-advertisement .btn-close:hover {
     background-color: rgba(255, 255, 255, 0.3);
     box-shadow: 0 3px 5px rgba(0, 151, 211, 0.2);
 }
 
-#my-element {
+#notification-advertisement {
     border: none;
 }
 

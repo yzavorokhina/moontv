@@ -115,10 +115,10 @@
             },
             {
                 "id": 17,
-                "name": "Другое",
-                "shortName": "Другое",
-                "description": "Другое - стримы по тематикам, которые не вошли ни в одну категорию стримов.",
-                "shortDescription": "Уникальные стримы"
+                "name": "Фитнес",
+                "shortName": "Фитнес",
+                "description": "Фитнес-стримы стали популярным форматом, объединяющим тренировки, мотивацию и живое общение. Они позволяют заниматься спортом в режиме реального времени, получая обратную связь от тренера или общаясь с единомышленниками.",
+                "shortDescription": "Стримы о фитнесе 24/7"
             },
             {
                 "id": 18,
@@ -241,10 +241,10 @@
             },
             {
                 "id": 35,
-                "name": "Фитнес",
-                "shortName": "Фитнес",
-                "description": "Фитнес-стримы стали популярным форматом, объединяющим тренировки, мотивацию и живое общение. Они позволяют заниматься спортом в режиме реального времени, получая обратную связь от тренера или общаясь с единомышленниками.",
-                "shortDescription": "Стримы о фитнесе 24/7"
+                "name": "Другое",
+                "shortName": "Другое",
+                "description": "Другое - стримы по тематикам, которые не вошли ни в одну категорию стримов.",
+                "shortDescription": "Уникальные стримы"
             }
         ],
         "eng": [
@@ -362,10 +362,10 @@
             },
             {
                 "id": 17,
-                "name": "Other",
-                "shortName": "Other",
-                "description": "Other - streams on topics that are not included in any stream category.",
-                "shortDescription": "Unique streams"
+                "name": "Fitness",
+                "shortName": "Fitness",
+                "description": "Fitness streams have become a popular format that combines workouts, motivation, and live communication. They allow you to exercise in real-time, receive feedback from a trainer, or connect with like-minded individuals.",
+                "shortDescription": "24/7 Fitness Streaming"
             },
             {
                 "id": 18,
@@ -488,10 +488,10 @@
             },
             {
                 "id": 35,
-                "name": "Fitness",
-                "shortName": "Fitness",
-                "description": "Fitness streams have become a popular format that combines workouts, motivation, and live communication. They allow you to exercise in real-time, receive feedback from a trainer, or connect with like-minded individuals.",
-                "shortDescription": "24/7 Fitness Streaming"
+                "name": "Other",
+                "shortName": "Other",
+                "description": "Other - streams on topics that are not included in any stream category.",
+                "shortDescription": "Unique streams"
             }
         ]
     }

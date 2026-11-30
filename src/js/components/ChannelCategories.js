@@ -1,5 +1,8 @@
-export default function ChannelCategories({ db, channelId, showAll }) {
-    const showOnPage = 5;
+import { getElementByLang } from '../utils/langManager';
+
+export default function ChannelCategories({ db, channelId, showAll, context }) {
+
+    const showOnPage = 3;
 
     const renderCards = () => {
         const channel = db.channelsModel.findOneById(channelId);
@@ -10,11 +13,13 @@ export default function ChannelCategories({ db, channelId, showAll }) {
         }
 
         return categories.map(category => {
+            let categoryLang = db.categoriesLocalizationModel.findOneByNameAndId(context.currentLang, category.id);
 
             return {
                 channel,
                 category,
-                categoryUrl: "./category.html?id=" + category.id
+                categoryUrl: "./category.html?id=" + category.id,
+                categoryLang
             }
         });
     }
@@ -23,14 +28,14 @@ export default function ChannelCategories({ db, channelId, showAll }) {
         <>
             <div className="channel-categories-container">
                 <div className="channel-categories-titles">
-                    <div className="favourite-channels-title">
+                    <div className="channel-categories-title">
                         <h3>
-                            Категории трансляций канала
+                            {getElementByLang("channelCategoriesTitle", context.currentLang) || "Категории трансляций канала"}
                         </h3>
                     </div>
-                    <div className="favourite-channels-show-all">
+                    {/* <div className="channel-categories-show-all">
                         <a href="#" className="arrowed">
-                            Показать все
+                            {getElementByLang("channelCategoriesShowAll", context.currentLang) || "Показать все"}
                             <svg className="show-all-arrow" width="24px" height="24px" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path
@@ -38,26 +43,26 @@ export default function ChannelCategories({ db, channelId, showAll }) {
                                     fill="#FF6F3A" />
                             </svg>
                         </a>
-                    </div>
+                    </div> */}
                 </div>
                 <div className="channel-categories">
                     {renderCards().map(data => (
                         <div key={data.category.id} className="channel-categories-row">
                             <div className="favorite-category">
                                 <a href={data.categoryUrl} className="link-wrapper">
-                                    <h4>{data.category.shortName}</h4>
+                                    <h4>{data.categoryLang.shortName || data.category.shortName}</h4>
                                 </a>
                             </div>
                             <div className="favorite-category-description">
                                 <a href={data.categoryUrl} className="link-wrapper">
-                                    <h3>{data.category.shortDescription}</h3>
+                                    <h3>{data.categoryLang.shortDescription || data.category.shortDescription}</h3>
                                 </a>
                             </div>
                         </div>
                     ))}
-                    <div key={channelId + '_key'} className="favorite-category">
+                    {/* <div key={channelId + '_key'} className="favorite-category">
                         <h4>Другое</h4>
-                    </div>
+                    </div> */}
                 </div>
             </div>
         </>

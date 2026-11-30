@@ -43,7 +43,7 @@ export default function ChannelCardsLine({ db, title, categoryId, channelId, sho
                     </div>
                     <div className="show-all-categories">
                         <a href="#" className="arrowed">
-                            {getElementByLang("show-all-categories", context.currentLang) || "Показать все"}
+                            {getElementByLang("showAllCategories", context.currentLang) || "Показать все"}
                             <svg className="show-all-arrow" width="24px" height="24px" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path
@@ -62,7 +62,7 @@ export default function ChannelCardsLine({ db, title, categoryId, channelId, sho
                     <div className="divider-line"></div>
                     <button className="divider-button">
                         <a href="#" className="arrowed">
-                            {getElementByLang("divider-line-show-all-categories", context.currentLang) || "Показать все"}
+                            {getElementByLang("dividerLineShowAllCategories", context.currentLang) || "Показать все"}
                             <svg className="show-all-arrow" width="24px" height="24px" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path

@@ -2,7 +2,7 @@ import Footer from "./Footer";
 import Header from "./Header";
 import HorizontalMenu from "./HorizontalMenu";
 import VerticalMenu from "./VerticalMenu";
-import Notification from "./Notification";
+import NotificationAdvertisement from "./NotificationAdvertisement";
 
 export default function Layout(props) {
 
@@ -30,7 +30,7 @@ export default function Layout(props) {
                             </div>
                         </div>
                     </div>
-                    <Notification />
+                    <NotificationAdvertisement context={context} />
                 </main>
                 {showFooter &&
                     <Footer context={context} />

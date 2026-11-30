@@ -1,7 +1,18 @@
+import { useEffect } from 'react';
+import { getElementByLang } from '../utils/langManager';
+import { setCurrentLang } from '../utils/langManager';
 
-export default function ClipsCards({ db, channelId, showAll, showOnPage }) {
+export default function ClipsCards({ db, channelId, showAll, showOnPage, context }) {
+
+
+    useEffect(() => {
+        const { setLang } = context;
+        const currentLangName = setCurrentLang();
+        setLang(currentLangName);
+    }, []);
 
     const renderCards = () => {
+
         let clipsFiltered = db.clipsModel.findByName('channelId', channelId);
         console.log({ channelId, clipsFiltered });
 
@@ -47,7 +58,9 @@ export default function ClipsCards({ db, channelId, showAll, showOnPage }) {
                             </div>
                         </div>
                         <div className="clip-author-wrapper">
-                            <span>Clip author:</span>
+                            <span>
+                                {getElementByLang("clipAuthor", context.currentLang) || "Clip author:"}
+                            </span>
                             <a href={data.channelUrl} className="link-wrapper">
                                 <p className="clip-author-name">{data.channel.name}</p>
                             </a>

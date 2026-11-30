@@ -1,31 +1,31 @@
-
 :root {
     --font-logo: "Baloo Chettan 2", system-ui, sans-serif;
     --font-body: "Nunito", system-ui, sans-serif;
 
-    --theme-main-bg: #343148;                                     
-    --theme-promo-bg: #292640;                                  
-    --theme-input-bg: #1C173C;                                   
-    --theme-btn-bg: #16122F;                                       
-    --theme-button-scroll-bg: #54506B;                         
-    --theme-active-first-btn-bg: #000000;                             
-    --theme-active-btn-bg: #000000;                             
-    --theme-transparent-banner-btn-bg: rgba(52, 49, 72, 0.2);    
-    --theme-tag-button-bg: rgba(170, 168, 181, 0.5);                  
-    --theme-accent-bg: #FF6F3A; 
-    --theme-subscribe-btn-bg: #16122F;                          
+    --theme-font-logo: #FFFFFF;
+    --theme-main-bg: #343148;
+    --theme-promo-bg: #292640;
+    --theme-input-bg: #1C173C;
+    --theme-btn-bg: #16122F;
+    --theme-button-scroll-bg: #54506B;
+    --theme-active-first-btn-bg: #000000;
+    --theme-active-btn-bg: #000000;
+    --theme-transparent-banner-btn-bg: rgba(52, 49, 72, 0.2);
+    --theme-tag-button-bg: rgba(170, 168, 181, 0.5);
+    --theme-accent-bg: #FF6F3A;
+    --theme-subscribe-btn-bg: #16122F;
 
-    --theme-btns-hover: rgba(17, 9, 80, 0.5);                                  
-    --theme-blocks-hover: #2e2b50;                               
-    --theme-button-scroll-hover: #16122F;                       
-    --theme-tag-button-bg-hover: #CECED6;                      
-    --theme-accent-hover: #E2552D;                             
+    --theme-btns-hover: rgba(17, 9, 80, 0.5);
+    --theme-blocks-hover: #2e2b50;
+    --theme-button-scroll-hover: #16122F;
+    --theme-tag-button-bg-hover: #CECED6;
+    --theme-accent-hover: #E2552D;
 
     --theme-font-logo: #FFFFFF;
-    --theme-font-primary: #FFFFFF;                                                   
-    --theme-font-secondary: #CECED6;                          
-    --theme-font-tertiary: rgba(170, 168, 181, 0.7);     
-    
+    --theme-font-primary: #FFFFFF;
+    --theme-font-secondary: #CECED6;
+    --theme-font-tertiary: rgba(170, 168, 181, 0.7);
+
     --theme-category-bg-image: url('../img/category-bg-dark.jpg');
     --theme-category-bg-image-tint: rgba(7, 1, 41, 0.5);
     --theme-channel-bg-image: url('../img/channel-bg-dark.png');
@@ -34,14 +34,10 @@
     --theme-notFound-bg-image-tint: rgba(22, 18, 47, 0.8);
 
     --theme-logo-glow:
-    drop-shadow(1px 1px 0 rgba(244, 245, 193, 0.2))
-    drop-shadow(-1px -1px 0 rgba(145, 145, 132, 0.2))
-    drop-shadow(0 0 25px rgba(255, 255, 255, 0.5));
+        drop-shadow(1px 1px 0 rgba(244, 245, 193, 0.2)) drop-shadow(-1px -1px 0 rgba(145, 145, 132, 0.2)) drop-shadow(0 0 25px rgba(255, 255, 255, 0.5));
 
     --theme-logo-glow-hover:
-    drop-shadow(1px 1px 0 rgba(244, 245, 193, 0.5))
-    drop-shadow(-1px -1px 0 rgba(145, 145, 132, 0.5))
-    drop-shadow(0 0 25px rgba(255, 255, 255, 0.9));
+        drop-shadow(1px 1px 0 rgba(244, 245, 193, 0.5)) drop-shadow(-1px -1px 0 rgba(145, 145, 132, 0.5)) drop-shadow(0 0 25px rgba(255, 255, 255, 0.9));
 
     --theme-search-icon: url('../img/search-icon-dark.svg');
     --theme-arrow-down: url('../img/arrow-down-dark.svg');

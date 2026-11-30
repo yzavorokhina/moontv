@@ -97,7 +97,6 @@ export default function ChannelCards({ db, categoryId, channelId, showAll, showO
                     <div className="stream-labels">
                         {data.stream.online && <div className="stream-live">
                             <span>&#11044;</span>
-                            {/* <h6>В эфире</h6> */}
                             <div className="viewer-count">
                                 <span id="viewers">{data.stream.audience}</span>
                             </div>

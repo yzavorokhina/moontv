@@ -57,7 +57,7 @@ export default function SearchPage({ db, showAll, context }) {
                             <div className="divider-line"></div>
                             <button className="divider-button">
                                 <a href='./categories.html' className="arrowed">
-                                    Показать все категории
+                                {getElementByLang("searchShowAll", context.currentLang) || "Показать все категории"}
                                     {/* <!-- License: MIT. Made by Shopify: https://github.com/Shopify/polaris --> */}
                                     <svg className="show-all-arrow" width="24px" height="24px" viewBox="0 0 24 24"
                                         xmlns="http://www.w3.org/2000/svg">

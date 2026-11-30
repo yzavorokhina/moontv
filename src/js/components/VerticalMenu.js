@@ -86,7 +86,7 @@ export default function VerticalMenu({ db, showAll, context }) {
             <div className="vertical-menu-container" style={{ maxWidth: 222 + 'px' }} >
                 <nav className="vertical-menu" id="vertical-menu">
                     <button className="vertical-menu-title">
-                        <h6>{getElementByLang("vertical-menu-header", context.currentLang) || "Рекомендуем"}</h6>
+                        <h6>{getElementByLang("verticalMenuHeader", context.currentLang) || "Рекомендуем"}</h6>
                         <svg className="recomended" width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <g id="style=linear">
                                 <g id="like">

@@ -9,6 +9,7 @@ import { getUrlParams } from '../utils/common';
 
 export default function ChannelPage({ db, showAll, context }) {
 
+    const { currentLang } = context;
     const params = getUrlParams();
     console.log({ params }); // '1'
 
@@ -28,6 +29,9 @@ export default function ChannelPage({ db, showAll, context }) {
     console.log({ streamData });
 
     const channelData = db.channelsModel.findOneById(streamData?.channelId);
+    const localizationData = db.localizationModel.getOneByName(currentLang);
+    const { channelPageCardsTitle1, channelPageCardsTitle2, channelPageCardsTitle3 } = localizationData;
+
     const categoryId = 1;
     const showOnPage = 4;
 
@@ -38,11 +42,11 @@ export default function ChannelPage({ db, showAll, context }) {
                 <ChannelDescription db={db} context={context} streamId={streamId} showAll={showAll} channelData={channelData} />
 
                 <div className="favourite-categories">
-                    <ChannelCardsLine db={db} context={context} title={'Все трансляции'} channelId={channelData.id} showAll={showAll} showOnPage={showOnPage} />
-                    <ChannelCardsLine db={db} context={context} title={'Избранные видео'} channelId={channelData.id} showAll={showAll} showOnPage={showOnPage} />
-                    <ClipsCardsLine db={db} context={context} title={'Избранные клипы'} channelId={10} showAll={showAll} showOnPage={showOnPage} />
-                    <GoToBtn context={context} />
-                    <ChannelCategories db={db} context={context} channelId={10} showAll={showAll} />
+                    <ChannelCardsLine db={db} context={context} title={channelPageCardsTitle1 ||'Все трансляции'} channelId={channelData.id} showAll={showAll} showOnPage={showOnPage} />
+                    <ChannelCardsLine db={db} context={context} title={channelPageCardsTitle2 ||'Избранные видео'} channelId={channelData.id} showAll={showAll} showOnPage={showOnPage} />
+                    <ClipsCardsLine db={db} context={context} title={channelPageCardsTitle3 ||'Избранные клипы'} channelId={10} showAll={showAll} showOnPage={showOnPage} />
+                    {/* <GoToBtn context={context} /> */}
+                    <ChannelCategories db={db} context={context} channelId={channelData.id} showAll={showAll} />
                 </div>
             </Layout>
         </>
