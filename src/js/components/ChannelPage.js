@@ -42,9 +42,9 @@ export default function ChannelPage({ db, showAll, context }) {
                 <ChannelDescription db={db} context={context} streamId={streamId} showAll={showAll} channelData={channelData} />
 
                 <div className="favourite-categories">
-                    <ChannelCardsLine db={db} context={context} title={channelPageCardsTitle1 ||'Все трансляции'} channelId={channelData.id} showAll={showAll} showOnPage={showOnPage} />
-                    <ChannelCardsLine db={db} context={context} title={channelPageCardsTitle2 ||'Избранные видео'} channelId={channelData.id} showAll={showAll} showOnPage={showOnPage} />
-                    <ClipsCardsLine db={db} context={context} title={channelPageCardsTitle3 ||'Избранные клипы'} channelId={10} showAll={showAll} showOnPage={showOnPage} />
+                    <ChannelCardsLine db={db} context={context} title={channelPageCardsTitle1 ||'All videos'} channelId={channelData.id} showAll={showAll} showOnPage={showOnPage} />
+                    <ChannelCardsLine db={db} context={context} title={channelPageCardsTitle2 ||'Favourite videos'} channelId={channelData.id} showAll={showAll} showOnPage={showOnPage} />
+                    <ClipsCardsLine db={db} context={context} title={channelPageCardsTitle3 ||'Favourite clips'} channelId={10} showAll={showAll} showOnPage={showOnPage} />
                     {/* <GoToBtn context={context} /> */}
                     <ChannelCategories db={db} context={context} channelId={channelData.id} showAll={showAll} />
                 </div>

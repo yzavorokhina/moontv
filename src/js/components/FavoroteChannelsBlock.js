@@ -40,20 +40,20 @@ export default function FavoriteChannelsBlock({ db, context, categoryId }) {
         <>
             <div className="favorite-channels">
                 <ul>
-                    {renderCards().map(data => (
-                        <li key={data.id}>
+                    {renderCards().map(channel => (
+                        <li key={channel.id}>
                             <div className="favorite-channel">
                                 <div className="favorite-channel-ava">
                                     <a href="">
-                                        <img src={data.iconUrl} alt="personal account" />
+                                        <img src={channel.iconUrl} alt={channel.name} />
                                     </a>
                                 </div>
                                 <div className="stream-live-indicator">
                                     <span>&#11044;</span>
                                 </div>
                                 <div className="favorite-channel-info">
-                                    <h6 className="favorite-channel-title">{data.name}</h6>
-                                    <a href="#" className="category-name">{data.categoryName}</a>
+                                    <h6 className="favorite-channel-title">{channel.name}</h6>
+                                    <a href="#" className="category-name">{channel.categoryName}</a>
                                 </div>
                             </div>
                         </li>

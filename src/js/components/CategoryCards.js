@@ -68,7 +68,7 @@ export default function CategoryCards({ db, context }) {
                 <div key={data.category.id} className="category-card ">
                     <a href={data.categoryUrl} className="category-link-wrapper">
                         <img className="category-img-top" src={data.category.imagePreviewUrl}
-                            alt="category image" />
+                            alt={data.categoryLang.name} />
                     </a>
                     <div className="category-labels">
                         <div className="category-live">

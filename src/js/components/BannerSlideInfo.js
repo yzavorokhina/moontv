@@ -28,7 +28,7 @@ export default function BannerSlideInfo({ slidesMap, currentSlide, context }) {
                 </div>
                 <div className="stream-statistic">
                     <div className="live-watchers">
-                        <h5>{getElementByLang("bannerLiveWatchers", context.currentLang) || "В эфире"}</h5>
+                        <h5>{getElementByLang("bannerLiveWatchers", context.currentLang) || "Online"}</h5>
 
                         <div className="dot">&#11044;</div>
 

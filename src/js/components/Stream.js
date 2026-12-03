@@ -14,7 +14,7 @@ export default function Stream({ streamData, channelData, context }) {
                         <div className="channel-stream-info">
                             <div className="channel-ava">
                                 <a href={`./channel.html?id=${streamData.id}`}>
-                                    <img id="channelIcon" src={channelData.iconUrl} alt="channel ava" />
+                                    <img id="channelIcon" src={channelData.iconUrl} alt={channelData.name} />
                                 </a>
                             </div>
                             <div className="stream-info">
@@ -26,7 +26,7 @@ export default function Stream({ streamData, channelData, context }) {
                         <div className="stream-statistic">
                             <div className="live-watchers">
                                 <h5>
-                                    {getElementByLang("streamLiveWatchers", context.currentLang) || "В эфире"}
+                                    {getElementByLang("streamLiveWatchers", context.currentLang) || "Online"}
 
                                 </h5>
                                 <span>&#11044;</span>
@@ -35,8 +35,8 @@ export default function Stream({ streamData, channelData, context }) {
                                 </div>
                             </div>
                             <div className="buttons-row">
-                                <button className="follow-button">{getElementByLang("followButton", context.currentLang) || "Отслеживать"}</button>
-                                <button className="subscribe-button">{getElementByLang("subscribeButton", context.currentLang) || "Подписаться"}</button>
+                                <button className="follow-button">{getElementByLang("followButton", context.currentLang) || "Follow"}</button>
+                                <button className="subscribe-button">{getElementByLang("subscribeButton", context.currentLang) || "Subscribe"}</button>
                                 <span id="ageRating" className="age-rating">{streamData.ageRate}+</span>
                             </div>
                         </div>

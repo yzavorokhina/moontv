@@ -86,7 +86,7 @@ export default function VerticalMenu({ db, showAll, context }) {
             <div className="vertical-menu-container" style={{ maxWidth: 222 + 'px' }} >
                 <nav className="vertical-menu" id="vertical-menu">
                     <button className="vertical-menu-title">
-                        <h6>{getElementByLang("verticalMenuHeader", context.currentLang) || "Рекомендуем"}</h6>
+                        <h6>{getElementByLang("verticalMenuHeader", context.currentLang) || "Recommended"}</h6>
                         <svg className="recomended" width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <g id="style=linear">
                                 <g id="like">
@@ -103,7 +103,7 @@ export default function VerticalMenu({ db, showAll, context }) {
                                     <div className="menu-stream-cover">
                                         <a href={data.streamUrl}>
                                             <img src={data.channel.iconUrl}
-                                                style={{ width: 40 + 'px', height: 40 + 'px' }} alt="photo" />
+                                                style={{ width: 40 + 'px', height: 40 + 'px' }} alt={data.channel.name} />
                                         </a>
                                     </div>
                                     <div className="menu-stream-live-indicator">
@@ -124,7 +124,7 @@ export default function VerticalMenu({ db, showAll, context }) {
                         aria-label="Закрыть меню"
                         onClick={closeMenu}
                     >
-                        <img src={`./images/expand-icon-white.svg`} title="close menu" />
+                        <img src={`./images/expand-icon-white.svg`} title={getElementByLang("closeVerticalMenu", context.currentLang) || "Close menu"} />
                     </button>
                     <button id="openBtn" className="close-open-menu-button"
                         type="button"
@@ -132,7 +132,7 @@ export default function VerticalMenu({ db, showAll, context }) {
                         style={{ display: 'none' }}
                         onClick={openMenu}
                     >
-                        <img src={`./images/expand-icon-right-dark.svg`} title="open menu" />
+                        <img src={`./images/expand-icon-right-dark.svg`} title={getElementByLang("openVerticalMenu", context.currentLang) || "Open menu"} />
                     </button>
 
                 </nav>

@@ -14,7 +14,7 @@ export default function CategoryDescription({ categoryData, categoryLangData, ch
         <>
             <div className="category-description-img-container">
                 <img className="category-description-img" id="categoryImage"
-                    src={categoryData.imageUrl} alt="category-image" />
+                    src={categoryData.imageUrl} alt={categoryLangData.name} />
             </div>
             <div className="category-description-title">
                 <h2 id="categoryTitle">{categoryLangData.name || categoryData.name}</h2>
@@ -22,14 +22,14 @@ export default function CategoryDescription({ categoryData, categoryLangData, ch
                     {categoryLangData.description || categoryData.description}
                 </p>
                 <div className="statistics-row">
-                    <button className="follow-button">{getElementByLang("categoryFollowButton", context.currentLang) || "Отслеживать"}</button>
+                    <button className="follow-button">{getElementByLang("categoryFollowButton", context.currentLang) || "Follow"}</button>
                     <div className="category-followers-row" aria-label="category-followers">
-                        <span className="category-followers-count">{getElementByLang("categoryFollowersCount", context.currentLang) || "Отслеживающих:"}</span>
+                        <span className="category-followers-count">{getElementByLang("categoryFollowersCount", context.currentLang) || "Followers:"}</span>
                         <span className="follow-icon"></span>
                         <span className="category-current-followers" id="categoryFollowers">{categoryData.followers}</span>
                     </div>
                     <div className="category-viewers-row" aria-label="category-viewers">
-                        <span className="category-audience-count">{getElementByLang("categoryAudienceCount", context.currentLang) || "Сейчас смотрят:"}</span>
+                        <span className="category-audience-count">{getElementByLang("categoryAudienceCount", context.currentLang) || "Audience:"}</span>
                         <svg className="audience-icon" width="18px" height="18px" viewBox="0 0 28 28" version="1.1"
                             xmlns="http://www.w3.org/2000/svg"
                             xlink="http://www.w3.org/1999/xlink">

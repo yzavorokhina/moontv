@@ -11,8 +11,8 @@ export default function GoToBtn({ titleId, title, url, context }) {
             <div className="show-all-button-row">
                 <button className="show-all-button" type="button"
                     onClick={handleClick}
-                    aria-label={title || "Назад на главную"}>
-                    {getElementByLang(titleId || "goToHomePage", context.currentLang) || title || "Назад на главную"}
+                    aria-label={title || "Main page"}>
+                    {getElementByLang(titleId || "goToHomePage", context.currentLang) || title || "Main page"}
                 </button>
             </div>
         </>

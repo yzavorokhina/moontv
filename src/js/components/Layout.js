@@ -14,7 +14,7 @@ export default function Layout(props) {
     return (
         <>
             <div className="page">
-                <Header currentTheme={currentTheme} setTheme={setTheme} currentLang={currentLang} setLang={setLang} />
+                <Header currentTheme={currentTheme} setTheme={setTheme} currentLang={currentLang} setLang={setLang} context={context} />
 
                 <main>
                     <div className="vertical-blocks">
@@ -23,7 +23,7 @@ export default function Layout(props) {
                             <div className="horizontal-blocks">
                                 <div className="main-screen-block">
                                     {showHorizontalMenu &&
-                                        <HorizontalMenu db={db} currentTheme={currentTheme} currentLang={currentLang} pageId={pageId} />
+                                        <HorizontalMenu db={db} currentTheme={currentTheme} currentLang={currentLang} pageId={pageId} context={context}/>
                                     }
                                     {children}
                                 </div>

@@ -25,11 +25,11 @@ export default function FavoriteChannels({ db, context }) {
             <div className="favourite-channels-wrapper">
                 <div className="favourite-channels-titles">
                     <div className="favourite-channels-title">
-                        <h2>{getElementByLang("favouriteChannelsTitle", context.currentLang) || "Избранные каналы"}</h2>
+                        <h2>{getElementByLang("favouriteChannelsTitle", context.currentLang) || "Favorite channels"}</h2>
                     </div>
                     <div className="favourite-channels-show-all">
                         <a href="#" className="arrowed">
-                            {getElementByLang("favouriteChannelsShowAll", context.currentLang) || "Показать все"}
+                            {getElementByLang("favouriteChannelsShowAll", context.currentLang) || "Show all"}
                             {/* <!-- License: MIT. Made by Shopify: https://github.com/Shopify/polaris --> */}
                             <svg className="show-all-arrow" width="24px" height="24px" viewBox="0 0 24 24"
                                 xmlns="http://www.w3.org/2000/svg">

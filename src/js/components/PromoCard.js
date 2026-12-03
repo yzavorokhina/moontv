@@ -10,8 +10,8 @@ export default function PromoCard({ streamData, setCurrentSlide }) {
     return (
         <>
             <div key={streamData.stream.id} className="promo-stream" onClick={(e) => { updateSlide(streamData.slideId, e) }}>
-                <div className="promo-stream-cover preview-image" alt="Превью">
-                    <img src={streamData.stream.bannerUrl} alt="stream prewiev" />
+                <div className="promo-stream-cover preview-image" alt={streamData.channel?.name}>
+                    <img src={streamData.stream.bannerUrl} alt={streamData.channel?.name} />
                 </div>
                 <div className="promo-stream-info">
                     <h6>{streamData.stream.title}</h6>

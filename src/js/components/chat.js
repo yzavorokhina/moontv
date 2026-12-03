@@ -43,18 +43,18 @@ export default function Chat({ context, currentLang }) {
   const getBotResponse = (userMessage) => {
     const lowerMessage = userMessage.toLowerCase();
 
-    if (lowerMessage.includes('привет') || lowerMessage.includes('здравствуй')) {
-      return 'Здравствуйте! Чем могу помочь?';
-    } else if (lowerMessage.includes('пока') || lowerMessage.includes('до свидания')) {
-      return 'До свидания! Было приятно пообщаться!';
-    } else if (lowerMessage.includes('помощь')) {
-      return 'Я здесь, чтобы помочь. Что вас интересует?';
+    if (lowerMessage.includes('Hello') || lowerMessage.includes('Hi')) {
+      return 'Hello! I am streamer\'s bot and I can tell you the details of today’s topic. How can I help you?';
+    } else if (lowerMessage.includes('bye') || lowerMessage.includes('bb')) {
+      return 'Goodbye! It was a pleasure to chat!';
+    } else if (lowerMessage.includes('What\'s happening?')) {
+      return 'I’m here to help. What are you interested in?';
     } else {
-      return 'Понял вас. Давайте уточним детали...';
+      return 'Hello from the streamer\'s bot! I recommend watching the broadcast carefully.';
     }
   }
 
-  const onKeyPress = () => {
+  const onKeyPress = (e) => {
     if (e.key === 'Enter') {
       sendMessage();
     }
@@ -69,26 +69,25 @@ export default function Chat({ context, currentLang }) {
       <div className="chat-container">
         <div className="chat-header">
           <h6>
-            {getElementByLang("chatHeader", context.currentLang) || "Чат в прямом эфире"}
+            {getElementByLang("chatHeader", context.currentLang) || "Live chat"}
           </h6>
         </div>
 
         <div className="chat-messages" id="chatMessages">
           <div className="message bot-message">
             <a href="./channel.html">
-              <img src="./images/channel-ava-1-1.svg" alt="channel ava" />
+              <img src="./images/channel-ava-1-1.svg" alt={getElementByLang("chatChannelAva", context.currentLang) || "Channel Image"} />
             </a>
             <div className="channel-name">orignMasteR</div>
-            <div className="message-content">Тема дня: разработка концепции игры
-              разработка концепции игры разработка концепции игры разработка
-              концепции игры</div>
-            <div className="message-time">10:00</div>
+            <div className="message-content">Topic of the day: game concept development
+              game concept development, game concept development, game concept ...</div>
+            <div className="message-time">10:00 LTC</div>
           </div>
         </div>
 
         <div className="chat-input">
           <button className="emoji-toggle" id="emojiToggle">😊</button>
-          <input type="text" id="user-input" placeholder={`${getElementByLang("typeMessage", context.currentLang)}`} onKeyDown={onKeyPress} />
+          <input type="text" maxLength="200" id="user-input" placeholder={`${getElementByLang("typeMessage", context.currentLang)}`} onKeyDown={onKeyPress} />
           <div className="message-buttons">
             <button id="settingsButton">
               {/* License: MIT. Made by Neuicons: https://github.com/neuicons/neu */}
@@ -99,7 +98,7 @@ export default function Chat({ context, currentLang }) {
               </svg>
             </button>
             <button id="sendButton" onClick={sendMessage}>
-              {getElementByLang("chatSendButton", context.currentLang) || "Отправить"}
+              {getElementByLang("chatSendButton", context.currentLang) || "Send"}
             </button>
           </div>
           {/* Emoji panel (initially hidden): */}

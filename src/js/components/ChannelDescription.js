@@ -2,7 +2,7 @@ import { getElementByLang } from '../utils/langManager';
 import { useEffect } from 'react';
 import { setCurrentLang } from '../utils/langManager';
 
-export default function ChannelDescription({ db, streamId, channelData, context }) {
+export default function ChannelDescription({ channelData, context }) {
 
     useEffect(() => {
         const { setLang } = context;
@@ -18,24 +18,24 @@ export default function ChannelDescription({ db, streamId, channelData, context 
                         <nav className="channel-menu">
                             <ul>
                                 <li className="channel-menu-first-button">
-                                    {getElementByLang("channelMenuButton1", context.currentLang) || "Главная"}
+                                    {getElementByLang("channelMenuButton1", context.currentLang) || "Main"}
                                 </li>
                                 <li><a href="#">
-                                    {getElementByLang("channelMenuButton2", context.currentLang) || "Описание"}
+                                    {getElementByLang("channelMenuButton2", context.currentLang) || "Description"}
                                 </a></li>
                                 <li><a href="#">
-                                    {getElementByLang("channelMenuButton3", context.currentLang) || "Расписание"}
+                                    {getElementByLang("channelMenuButton3", context.currentLang) || "Schedule"}
                                 </a></li>
                                 <li><a href="#">
-                                    {getElementByLang("channelMenuButton4", context.currentLang) || "Видео"}
+                                    {getElementByLang("channelMenuButton4", context.currentLang) || "Video"}
                                 </a></li>
                                 <li><a href="#">
-                                    {getElementByLang("channelMenuButton5", context.currentLang) || "Чат"}
+                                    {getElementByLang("channelMenuButton5", context.currentLang) || "Chat"}
                                 </a></li>
                             </ul>
                         </nav>
                         <span className="follower-count">
-                            12 301  {getElementByLang("followersCount", context.currentLang) || "отслеживающих"}
+                            {channelData.followers || 0}  {getElementByLang("followersCount", context.currentLang) || "followers"}
                         </span>
                     </div>
                 </div>
@@ -85,37 +85,38 @@ export default function ChannelDescription({ db, streamId, channelData, context 
                 </div>
                 <div className="info-blocks-row">
                     <div className="channel-info-block">
-                        <img className="channel-images" src="./images/channel-image-1.jpg" alt="channel-images" />
-                        <h3>Специализированные компоненты и оборудование:</h3>
+                        <img className="channel-images" src="./images/channel-image-1.jpg" alt={getElementByLang("channelImage1", context.currentLang)} />
+                        <h3>Specialized components and equipment:</h3>
                         <p>
-                            Стример использует следующие <br />
-                            специализированные компоненты и оборудование: <br />
-                            &oplus; лазерные передатчики и приёмники, <br />
-                            &oplus; системы наведения и стабилизации  <br />
-                            с высокоточными подвижными зеркалами и оптическими системами,  <br />
-                            &oplus; детекторы фотонов: однофотонные детекторы (SNSPD), <br />
-                            &oplus; ретрансляторы, <br />
-                            &oplus; бортовые компьютеры и модемы: оптический модуль MAScOT и модем, <br />
-                            &oplus; защитные корпуса для камер и оборудования <br />
-                            &oplus; и, разумеется, подключение к «интернету Солнечной системы» <br />
+                            The streamer uses the following <br />
+                            specialized components and equipment: <br />
+                            &oplus; laser transmitters and receivers, <br />
+                            &oplus; guidance and stabilization systems  <br />
+                            with high‑precision movable mirrors and optical systems,  <br />
+                            &oplus; photon detectors: single‑photon detectors (SNSPD), <br />
+                            &oplus; repeaters, <br />
+                            &oplus; Onboard computers and modems: MAScOT optical module and modem, <br />
+                            &oplus; protective casings for cameras and equipment <br />
+                            &oplus; and, of course, connection to the “internet of the Solar system” <br />
                         </p>
                     </div>
                     <div className="channel-info-block">
-                        <img className="channel-images" src="./images/channel-image-2.jpg" alt="channel-images" />
-                        <h3>Контакты для сотрудничества</h3>
+                        <img className="channel-images" src="./images/channel-image-2.jpg" alt={getElementByLang("channelImage2", context.currentLang)} />
+                        <h3>Contacts for cooperation:</h3>
                         <p>
-                            Если хотите наладить контакт со стримером<br />
-                            через проекты сотрудничества<br />
-                            и взаимодействия <br />
-                            присылайте свои пробные проекты <br />
-                            в нейросетевую ЛС для одобрения: <br />
+                            If you want to establish contact with the streamer<br />
+                            through collaboration and<br />
+                            interaction projects, <br />
+                            send your sample projects <br />
+                            to the neural network’s <br />
+                            private message for approval: <br />
                             neuro_activate: 0xAB3F9C2D@moon <br />
                             &asymp;	&asymp;	&asymp; <br />
-                            для телепортации в виртуальной среде:<br />
+                            for teleportation in a virtual environment:<br />
                             metaverse:moonland:zone3:x128y45z200<br />
                             vrchat:worldID:portal7<br />
                             &asymp;	&asymp;	&asymp; <br />
-                            от вашего AI-ассистента к AI-агенту стримера:<br />
+                            from your AI assistant to the streamer’s AI agent:<br />
                             "primary_ai": "neuro_activate_ai_core_v3.2", <br />
                             "chat_bot": "neuro_activate_chat_bot_v1.8",<br />
                             "wss://chat.neuro_activate.ai/ws" <br />
@@ -123,24 +124,23 @@ export default function ChannelDescription({ db, streamId, channelData, context 
                         </p>
                     </div>
                     <div className="channel-info-block">
-                        <img className="channel-images" src="./images/channel-image-3.jpg" alt="channel-images" />
+                        <img className="channel-images" src="./images/channel-image-3.jpg" alt={getElementByLang("channelImage3", context.currentLang)} />
                         <h3>LunaBoard</h3>
                         <p>
-                            Вы можете порисовать в новой игре <br />
-                            на общем холсте для галереи «КосмоАрт‑хаб»<br />
-                            лучшие работы будут нарисованы <br />
-                            &otimes; взвешенным пигментом, <br />
-                            &otimes; ферромагнитными частицами, <br />
-                            &otimes; воздействием радиации, <br />
-                            &otimes; звездным светом <br />
-                            &otimes; с использованием многомерных технологий <br />
-                            и доставлены роботом в галерею «КосмоАрт‑хаб» под прозрачным куполом <br />
-                            с уникальным видом на Землю <br />
-                            по адресу:  CosmoArtHub.space  &asymp; <br />
+                            You can draw in the new game <br />
+                            on a shared canvas for the “CosmoArt‑hub” gallery.<br />
+                            The best works will be drawn: <br />
+                            &otimes; with suspended pigment, <br />
+                            &otimes; ferromagnetic particles, <br />
+                            &otimes; exposure to radiation, <br />
+                            &otimes; by starlight <br />
+                            &otimes; using multidimensional technologies <br />
+                            and delivered by robot to the “CosmoArt‑hub” gallery under a transparent dome <br />
+                            with a unique view of the Earth <br />
+                            by address:  CosmoArtHub.space  &asymp; <br />
                             CosmoArtHub-gallery.cosmos <br />
-                            Посмотреть все работы участников можно  <br />
-                            в нашей группе "LunaBoard"  <br />
-
+                            You can view all the participants’ works <br />
+                            in our “LunaBoard” group. <br />
                         </p>
                     </div>
                 </div>

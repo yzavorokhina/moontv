@@ -27,7 +27,7 @@ export default function CategoriesPage({ db, context }) {
                                     d="M17 9H5.414l3.293-3.293a.999.999 0 10-1.414-1.414l-5 5a.999.999 0 000 1.414l5 5a.997.997 0 001.414 0 .999.999 0 000-1.414L5.414 11H17a1 1 0 100-2z"
                                     fill="#FF6F3A" />
                             </svg>
-                            {getElementByLang("categoriesPageArrowBack", context.currentLang) || "Назад"}
+                            {getElementByLang("categoriesPageArrowBack", context.currentLang) || "Back"}
                         </a>
                     </div>
                     <div className="categories-container">
@@ -35,7 +35,7 @@ export default function CategoriesPage({ db, context }) {
                             <div className="categories-section-title">
                                 <a href="/page" className="link-wrapper">
                                     <h2>
-                                        {getElementByLang("categoriesPageHeader", context.currentLang) || "Категории:"}
+                                        {getElementByLang("categoriesPageHeader", context.currentLang) || "Categories:"}
                                     </h2>
                                 </a>
                             </div>

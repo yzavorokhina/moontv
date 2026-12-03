@@ -36,21 +36,21 @@ export default function CategoryPage({ db, showAll, context }) {
                         <CategoryDescription categoryData={categoryData} categoryLangData={categoryLangData} channelData={channelData} totalAudience={totalAudience} context={context} />
                     </div>
                     <div className="sorting-buttons-1">
-                        <button>{getElementByLang("sortingButtons1", context.currentLang) || "Онлайн"}</button>
-                        <button>{getElementByLang("sortingButtons2", context.currentLang) || "Видео"}</button>
-                        <button>{getElementByLang("sortingButtons3", context.currentLang) || "Клипы"}</button>
+                        <button>{getElementByLang("sortingButtons1", context.currentLang) || "Online"}</button>
+                        <button>{getElementByLang("sortingButtons2", context.currentLang) || "Video"}</button>
+                        <button>{getElementByLang("sortingButtons3", context.currentLang) || "Clips"}</button>
                     </div>
                     <div className="sorting-buttons-2">
                         <div className="block-buttons-1">
                             <div className="category-search-by-language">
-                                <label htmlFor="search-by-language" className="visually-hidden">{getElementByLang("categorySearchByLanguageLabel", context.currentLang) || "Язык"}</label>
+                                <label htmlFor="search-by-language" className="visually-hidden">{getElementByLang("categorySearchByLanguageLabel", context.currentLang) || "Language"}</label>
                                 <input type="search" id="language-search" className="search-by-language"
-                                    placeholder={getElementByLang("categorySearchByLanguageLabel", context.currentLang) || "Язык"} aria-label="Search" />
+                                    placeholder={getElementByLang("categorySearchByLanguageLabel", context.currentLang) || "Language"} aria-label="Search" />
                             </div>
                             <div className="category-search-by-tag">
-                                <label htmlFor="search-by-tag" className="visually-hidden">{getElementByLang("category-search-by-tag-label", context.currentLang) || "Искать по тегам"}</label>
+                                <label htmlFor="search-by-tag" className="visually-hidden">{getElementByLang("categorySearchByTagLabel", context.currentLang) || "Search by tags"}</label>
                                 <input type="search" id="tag-search" className="search-by-tag"
-                                    placeholder={getElementByLang("categorySearchByTagLabel", context.currentLang) || "Искать по тегам"} aria-label="Search" />
+                                    placeholder={getElementByLang("categorySearchByTagLabel", context.currentLang) || "Search by tags"} aria-label="Search" />
                             </div>
                         </div>
                         <div className="block-buttons-2">
@@ -59,11 +59,11 @@ export default function CategoryPage({ db, showAll, context }) {
                     </div>
                     <div className="current-language-and-tag">
                         <div className="category-languages-row" role="group" aria-label="category-tags-group">
-                            <span>{getElementByLang("sortByCategoryLanguages", context.currentLang) || "Язык каналов:"}</span>
+                            <span>{getElementByLang("sortByCategoryLanguages", context.currentLang) || "Channels language:"}</span>
                             <span className="category-current-language">{getElementByLang("sortByCategoryCurrentLanguages", context.currentLang) || "All"}</span>
                         </div>
                         <div className="category-tags-row" role="group" aria-label="category-tags-group">
-                            <span>{getElementByLang("sortByCategoryTags", context.currentLang) || "Теги каналов:"}</span>
+                            <span>{getElementByLang("sortByCategoryTags", context.currentLang) || "Channels tags:"}</span>
                             <span className="category-current-tag">{getElementByLang("sortByCategoryCurrentTags", context.currentLang) || "All"}</span>
                         </div>
                     </div>

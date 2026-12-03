@@ -48,16 +48,16 @@ export default function NotificationAdvertisement({ context }) {
   return (
     <>
       <div className="notification-advertisement" id="notification-advertisement">
-        <img className="notification-moon-logo-1" src="./images/notification-moon-1.svg" alt="moon-logo" />
-        <img className="notification-moon-logo-2" src="./images/notification-moon-2.svg" alt="moon-logo" />
-        <img className="notification-moon-logo-3" src="./images/notification-moon-3.svg" alt="moon-logo" />
+        <img className="notification-moon-logo-1" src="./images/notification-moon-1.svg" alt="moon.tv" />
+        <img className="notification-moon-logo-2" src="./images/notification-moon-2.svg" alt="moon.tv" />
+        <img className="notification-moon-logo-3" src="./images/notification-moon-3.svg" alt="moon.tv" />
         <a href="./auth.html" className="link-wrapper">
           <h4>
-            {getElementByLang("notificationAdvertisement", context.currentLang) || "Присоединяйтесь к сообществу межгалактических трансляций на Moon.tv!"}
+            {getElementByLang("notificationAdvertisement", context.currentLang) || "Join the community of intergalactic broadcasts on Moon.tv!"}
           </h4>
         </a>
         <button type="button" className="button-notification" onClick={handleAuthClick}>
-          {getElementByLang("notificationAdvertisementLogin", context.currentLang) || "Войти / Регистрация"}
+          {getElementByLang("notificationAdvertisementLogin", context.currentLang) || "Log in / Registration"}
         </button>
         <button id="closeButton" type="button" className="btn-close" aria-label="Close" onClick={handleClick}></button>
       </div>

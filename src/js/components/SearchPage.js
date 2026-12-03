@@ -42,10 +42,10 @@ export default function SearchPage({ db, showAll, context }) {
             <Layout db={db} context={context} >
                 <div className="search-result">
                     <div className="search-result-title">
-                        <h2>{getElementByLang("searchResult", currentLang) || "Результаты поиска:"}</h2>
+                        <h2>{getElementByLang("searchResult", currentLang) || "Search result:"}</h2>
                     </div>
                     <div className={streams.length > 0 ? "notFound invisible" : "notFound"}>
-                        <span>{getElementByLang("searchResultDescription", currentLang) || "Результаты поиска:"}</span>
+                        <span>{getElementByLang("searchResultDescription", currentLang) || "Search result:"}</span>
                         <div id="icon-streams-not-found"> &#9729; &#9729; &#9729; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &#9729; &#9729; &#9729;</div>
                     </div>
                     <div className="search-result-container">
@@ -57,7 +57,7 @@ export default function SearchPage({ db, showAll, context }) {
                             <div className="divider-line"></div>
                             <button className="divider-button">
                                 <a href='./categories.html' className="arrowed">
-                                {getElementByLang("searchShowAll", context.currentLang) || "Показать все категории"}
+                                {getElementByLang("searchShowAll", context.currentLang) || "Show all categories"}
                                     {/* <!-- License: MIT. Made by Shopify: https://github.com/Shopify/polaris --> */}
                                     <svg className="show-all-arrow" width="24px" height="24px" viewBox="0 0 24 24"
                                         xmlns="http://www.w3.org/2000/svg">

@@ -30,12 +30,12 @@ export default function SearchCards({ db, streams, showAll }) {
             {renderCards().map(data => (
                 <div key={data.stream.id} className="channel-card mb-3">
                     <a href={data.streamUrl} className="link-wrapper">
-                        <img className="card-img-top" src={data.stream.previewUrl} alt="foto" />
+                        <img className="card-img-top" src={data.stream.previewUrl} alt={data.stream.title} />
                     </a>
                     <div className="card-body">
                         <div className="stream-info-row">
                             <a href={data.streamUrl} className="link-wrapper">
-                                <img className="channel-img" src={data.channel.iconUrl} alt="foto" />
+                                <img className="channel-img" src={data.channel.iconUrl} alt={data.channel.name} />
                             </a>
                             <div className="stream-titles">
                                 <a href={data.streamUrl} className="link-wrapper">

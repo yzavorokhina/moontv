@@ -41,12 +41,12 @@ export default function ClipsCards({ db, channelId, showAll, showOnPage, context
             {renderCards().map(data => (
                 <div key={data.clip.id} className="channel-card mb-3">
                     <a href={data.clipUrl} className="link-wrapper">
-                        <img className="card-img-top" src={data.clip.previewUrl} alt="foto" />
+                        <img className="card-img-top" src={data.clip.previewUrl} alt={data.clip.title} />
                     </a>
                     <div className="card-body">
                         <div className="stream-info-row">
                             <a href={data.channelUrl} className="link-wrapper">
-                                <img className="channel-img" src={data.channel.iconUrl} alt="foto" />
+                                <img className="channel-img" src={data.channel.iconUrl} alt={data.channel.name} />
                             </a>
                             <div className="clip-titles">
                                 <a href={data.clipUrl} className="link-wrapper">

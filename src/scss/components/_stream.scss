@@ -327,6 +327,7 @@ iframe {
     display: flex;
     flex-direction: column;
     flex: 1;
+    max-height: 602px;
     padding: 12px;
     overflow-y: auto;
     gap: 12px;
@@ -364,7 +365,12 @@ iframe {
 }
 
 .message-content {
-    margin-bottom: 4px;
+    //
+    //word-break: break-all;     /* или overflow-wrap: break-word; */
+    //word-break: break-all; // разрывает строку между любыми символами, идеально для длинных строк без пробелов
+    overflow-wrap: break-word; // старается не ломать слова
+    max-width: 100%;                
+    box-sizing: border-box;         
     color: var(--theme-font-primary, #FFFFFF);
 }
 
@@ -386,10 +392,13 @@ iframe {
 }
 
 .chat-input {
-    position: relative;
+    position: fixed;
+    bottom: 0;
+    right: 0;
     display: flex;
     flex-direction: column;
     height: 180px;
+    width: 346px;
     padding: 16px;
     border-top: 1px solid var(--theme-font-primary, #FFFFFF);
     gap: 10px;
