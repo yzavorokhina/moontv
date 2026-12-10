@@ -626,6 +626,10 @@
     }
 }
 
+.buttonUp.banner-visible button {
+  bottom: calc(20px + 60px);
+}
+
 .buttonUp:hover button {
     background-color: transparent;
     border-color: var(--theme-font-primary, #FFFFFF);

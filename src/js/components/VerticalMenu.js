@@ -1,9 +1,16 @@
 import { useEffect } from 'react';
 import { getElementByLang } from '../utils/langManager';
 
+window.addEventListener('scroll', (e) => {
+  console.log('Скроллится сейчас:', e.target);
+  // document, если скроллится страница,
+  // или конкретный div — если внутренний контейнер
+}, true); // capture: true — надёжнее, т.к. scroll не всплывает у обычных элементов
+
 export default function VerticalMenu({ db, showAll, context }) {
 
     const showItems = 11;
+
 
     const truncateByWords = (text, wordCount) => {
         const words = text.split(' ');
@@ -45,7 +52,12 @@ export default function VerticalMenu({ db, showAll, context }) {
     }
 
     const scrollFunction = () => {
-        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+        const  buttonUp = document.getElementById("buttonUp");
+        const  reactBody = document.getElementById("react-body");
+        const scrollClient = !!reactBody.scrollHeight > reactBody.clientHeight;
+
+        console.log({ VerticalMenu: 1, scrollFunction: 1, scrollClient, scrollTop: reactBody.scrollTop, scrollHeight: reactBody.scrollHeight, })
+        if (reactBody.scrollTop > 20) {
             buttonUp.style.display = "block";
         } else {
             buttonUp.style.display = "none";
@@ -53,15 +65,27 @@ export default function VerticalMenu({ db, showAll, context }) {
     }
 
     useEffect(() => {
-        var buttonUp = document.getElementById("buttonUp");
-        window.onscroll = function () { scrollFunction() };
+        scrollFunction();
+        const box1 = document.getElementById("react-body");
+
+        box1.addEventListener('scroll', function () { 
+            scrollFunction();
+        });
     }, []);
 
     const handleClick = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+        const  reactBody = document.getElementById("react-body");
+        
+        if ('scrollBehavior' in document.documentElement.style) {
+            console.log({ VerticalMenu: 1, handleClick: 1, scrollBehavior: 1 });
+            reactBody.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        } else {
+            console.log({ VerticalMenu: 1, handleClick: 1, scrollBehavior: 0 });
+            reactBody.scrollTop = 0; // запасной вариант: резкий скролл
+        }
     };
 
     const closeMenu = () => {
@@ -137,7 +161,7 @@ export default function VerticalMenu({ db, showAll, context }) {
 
                 </nav>
 
-                <div className="buttonUp buttonUp_hide">
+                <div id="buttonUpBox" className="buttonUp buttonUp_hide">
                     <button id="buttonUp" onClick={handleClick}></button>
                 </div>
             </div>

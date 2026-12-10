@@ -40,7 +40,7 @@ export default function App({ db, showAll, route }) {
 
     return (
         <>
-            <div>{simulateSwitch(route)}</div>;
+            <div id="box6">{simulateSwitch(route)}</div>;
         </>
     )
 }

@@ -1,4 +1,4 @@
-import { setLocalStorage, useLocalStorage } from './common';
+import { setLocalStorageWithTTL, getLocalStorageWithTTL } from './common';
 
 export const defaultState = 'show';
 export const states = { 
@@ -6,16 +6,18 @@ export const states = {
     'hidden': 'hide',
 };
 const storageKey = 'notification';
+const notificationTTLSeconds = 24 * 60 * 60;
 
 export const updateNotificationState = (state) => {
   console.log({ updateLang: state });
-  setLocalStorage(storageKey, state);
+  setLocalStorageWithTTL(storageKey, state, notificationTTLSeconds);
 
   return state;
 }
 
 export const getNotificationState = () => {
-  return useLocalStorage(storageKey, defaultState);
+  const notificationState = getLocalStorageWithTTL(storageKey);
+  return notificationState || defaultState;
 }
 
 export const setNotificationState = (state) => {

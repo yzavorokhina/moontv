@@ -13,15 +13,15 @@ export default function Layout(props) {
 
     return (
         <>
-            <div className="page">
+            <div id="box5" className="page">
                 <Header currentTheme={currentTheme} setTheme={setTheme} currentLang={currentLang} setLang={setLang} context={context} />
 
-                <main>
-                    <div className="vertical-blocks">
+                <main id="box4">
+                    <div id="box3" className="vertical-blocks">
                         <VerticalMenu db={db} context={context} />
-                        <div className="main-of-the-main">
-                            <div className="horizontal-blocks">
-                                <div className="main-screen-block">
+                        <div id="MainOfTheMain" className="main-of-the-main">
+                            <div id="box1" className="horizontal-blocks">
+                                <div id="box2" className="main-screen-block">
                                     {showHorizontalMenu &&
                                         <HorizontalMenu db={db} currentTheme={currentTheme} currentLang={currentLang} pageId={pageId} context={context}/>
                                     }
