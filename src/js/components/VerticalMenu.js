@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { getElementByLang } from '../utils/langManager';
 
-window.addEventListener('scroll', (e) => {
-  console.log('Скроллится сейчас:', e.target);
-  // document, если скроллится страница,
-  // или конкретный div — если внутренний контейнер
-}, true); // capture: true — надёжнее, т.к. scroll не всплывает у обычных элементов
+// window.addEventListener('scroll', (e) => {
+//   console.log('Скроллится сейчас:', e.target);
+//   // document, если скроллится страница,
+//   // или конкретный div — если внутренний контейнер
+// }, true); // capture: true — надёжнее, т.к. scroll не всплывает у обычных элементов
 
 export default function VerticalMenu({ db, showAll, context }) {
 

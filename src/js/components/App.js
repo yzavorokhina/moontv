@@ -32,7 +32,7 @@ export default function App({ db, showAll, route }) {
             case 'CategoriesPage':
                 return <CategoriesPage db={db} context={context} />;
             case 'SearchPage':
-                return <SearchPage db={db} context={context} />;
+                return <SearchPage db={db} context={context} showAll={showAll} />;
             default:
                 return <HomePage db={db} context={context} />;
         }

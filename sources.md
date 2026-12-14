@@ -227,6 +227,14 @@
 - **Локальный путь**: инлайн в ChannelDescription.js (info-links)
 - **Примечание**: fill="currentColor"
 
+### Иконка «microphone-svgrepo-com»
+- **Источник**: --Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools
+- **Ссылка**: https://www.svgrepo.com/svg/521754/microphone
+- **COLLECTION**: Gentlecons Interface Icons
+- **Лицензия**: CC Attribution License
+- **Автор**: Konstantin Filatov
+- **Локальный путь**: инлайн в SearchForm.js (className="voice-button")
+
 
 <!-- Лицензии:
 -CC BY (Creative Commons Attribution): обязательно указывать автора. В файле достаточно строки «Лицензия: CC BY 4.0» и отдельной строки с именем автора.

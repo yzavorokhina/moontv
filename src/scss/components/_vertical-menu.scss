@@ -591,15 +591,16 @@
 
 /* arrow up: */
 .buttonUp button {
+    z-index: 115;
+    position: fixed;
+    left: 89px;
+    bottom: 20px;
     width: 44px;
     height: 44px;
     background-color: transparent;
     border-radius: 22px;
-    position: fixed;
-    z-index: 115;
-    left: 89px;
-    bottom: 20px;
     cursor: pointer;
+    transition: bottom 0.3s ease; /* когда изменится свойство bottom, анимируется переход */
 
     @media (max-width: 1399px) {
         gap: 32px;
@@ -627,7 +628,7 @@
 }
 
 .buttonUp.banner-visible button {
-  bottom: calc(20px + 60px);
+    bottom: calc(20px + var(--banner-height, 60px));
 }
 
 .buttonUp:hover button {

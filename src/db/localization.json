@@ -3,8 +3,10 @@
         "rus": {
             "searchForm": "Поиск",
             "searchFormNotificationBtn": "Включить уведомления",
+            "searchFormVoiceBtn": "Голосовой поиск",
             "searchResult": "Результаты поиска:",
             "searchResultDescription": "ничего не найдено",
+            "searchResultCount": "Всего найдено:",
             "searchShowAll": "Показать все категории",
             "muteButton": "Выключить все звуки",
             "themeButton": "Поменять тему оформления",
@@ -87,8 +89,10 @@
         "eng": {
             "searchForm": "Search",
             "searchFormNotificationBtn": "Get notifications",
+            "searchFormVoiceBtn": "Voice search",
             "searchResult": "Search result:",
             "searchResultDescription": "nothing was found",
+            "searchResultCount": "Total found:",
             "searchShowAll": "Show all categories",
             "muteButton": "Mute all sounds",
             "themeButton": "Change theme",

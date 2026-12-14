@@ -12,6 +12,11 @@
 //     @media (max-width: 575px) {
 //     }
 
+#react-body {
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
 html,
 body {
     display: flex;
