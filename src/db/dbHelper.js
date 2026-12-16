@@ -2,9 +2,18 @@ import streams from './streams.json' with { type: 'json' };
 import channels from './channels.json' with { type: 'json' };
 import categories from './categories.json' with { type: 'json' };
 import categoriesLocalization from './categoriesLocalization.json' with { type: 'json' };
+import channelDescription from './channelDescription.json'  with { type: 'json' };
 import localization from './localization.json' with { type: 'json' };
 import tags from './tags.json' with { type: 'json' };
 import clips from './clips.json' with { type: 'json' };
+
+// export interface IDBHelper {
+//     getAll<T>(): T[];
+//     getOneByName<T>(name: string): T;
+//     findMany<T>(func: () => {}): T[];
+//     findOneById<T>(id: number): T;
+//     findByIds<T>(): T[];
+// }
 
 class DBHelper {
     data = [];
@@ -116,6 +125,7 @@ class DBHelper {
 
 const streamsModel = new DBHelper(streams.streams);
 const channelsModel = new DBHelper(channels.channels);
+const channelDescriptionModel = new DBHelper(channelDescription.channels);
 const categoriesModel = new DBHelper(categories.categories);
 const categoriesLocalizationModel = new DBHelper(categoriesLocalization.languages);
 const tagsModel = new DBHelper(tags.tags);
@@ -124,6 +134,7 @@ const localizationModel = new DBHelper(localization.languages);
 const db = {
     streamsModel,
     channelsModel,
+    channelDescriptionModel,
     categoriesModel,
     categoriesLocalizationModel,
     tagsModel,

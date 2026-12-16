@@ -15,7 +15,7 @@ export default function App({ db, showAll, route }) {
     const defaultLangValue = defaultLang;
     const [currentTheme, setTheme] = useState(defaultThemeValue);
     const [currentLang, setLang] = useState(defaultLangValue);
-    const context = { currentTheme, setTheme, currentLang, setLang };
+    const context = { db, currentTheme, setTheme, currentLang, setLang };
 
     const simulateSwitch = (route) => {
         switch (route) {

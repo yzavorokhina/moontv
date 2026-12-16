@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { getElementByLang } from '../utils/langManager';
 import { getUrlParams } from '../utils/common';
 
@@ -10,15 +10,18 @@ export default function SearchForm({ currentTheme, currentLang }) {
     const search = params.q;
 
     const [listening, setListening] = useState(false);
-    const [searchPlaceholder, setSearchPlaceholder] = useState(search);
+    const [searchPlaceholder, setSearchPlaceholder] = useState("");
     const recognitionRef = useRef(null);
 
-
-    const voiceBtn = document.getElementById('voiceBtn');
-    const searchInput = document.getElementById('site-search');
-    const sarchForm = document.getElementById('searchForm');
+    useEffect(() => {
+        const searchInput = document.getElementById('site-search');
+        searchInput.value = search || "";
+    });
 
     const voiceSearch = () => {
+        const voiceBtn = document.getElementById('voiceBtn');
+        const searchInput = document.getElementById('site-search');
+        const sarchForm = document.getElementById('searchForm');
 
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -91,7 +94,6 @@ export default function SearchForm({ currentTheme, currentLang }) {
                             className="input-with-icon voice-ready"
                             placeholder={searchPlaceholder || getElementByLang("searchForm", currentLang)}
                             aria-label="Search"
-                            value={search}
                         />
                         <button type="button"
                             id="voiceBtn"

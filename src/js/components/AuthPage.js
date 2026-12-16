@@ -85,9 +85,9 @@ export default function AuthPage({ context }) {
                             <a href="#" className="forgot-password">{getElementByLang("authForgotPassword", context.currentLang) || "Forgot your password?"}</a>
                         </div>
                         <p className="log-in-via">
-                            &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
+                            &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&nbsp;&nbsp;
                             {getElementByLang("authLogInVia", context.currentLang) || "Log in via"}
-                            &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
+                            &nbsp;&nbsp;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
                         </p>
                         <button type="submit" className="button-3">
                             <div>

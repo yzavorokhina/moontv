@@ -1,6 +1,7 @@
 import { getElementByLang } from '../utils/langManager';
 import { useEffect } from 'react';
 import { setCurrentLang } from '../utils/langManager';
+import DOMPurify from 'dompurify';
 
 export default function ChannelDescription({ channelData, context }) {
 
@@ -9,6 +10,22 @@ export default function ChannelDescription({ channelData, context }) {
         const currentLangName = setCurrentLang();
         setLang(currentLangName);
     }, []);
+
+    const renderCards = () => {
+        const { db } = context;
+        const channelDescriptionBlocks = db.channelDescriptionModel.findOneById(1);
+
+        console.log({ ChannelDescription: 1, channelData, channelDescriptionBlocks });
+
+        const clean = channelDescriptionBlocks.blocks || [].map((block) => {
+            return {
+                title: block.title,
+                image: block.image,
+                description: DOMPurify.sanitize(block.description)
+            }
+        });
+        return clean;
+    }
 
     return (
         <>
@@ -84,65 +101,13 @@ export default function ChannelDescription({ channelData, context }) {
                     </div>
                 </div>
                 <div className="info-blocks-row">
-                    <div className="channel-info-block">
-                        <img className="channel-images" src="./images/channel-image-1.jpg" alt={getElementByLang("channelImage1", context.currentLang)} />
-                        <h3>Specialized components and equipment:</h3>
-                        <p>
-                            The streamer uses the following <br />
-                            specialized components and equipment: <br />
-                            &oplus; laser transmitters and receivers, <br />
-                            &oplus; guidance and stabilization systems  <br />
-                            with high‑precision movable mirrors and optical systems,  <br />
-                            &oplus; photon detectors: single‑photon detectors (SNSPD), <br />
-                            &oplus; repeaters, <br />
-                            &oplus; Onboard computers and modems: MAScOT optical module and modem, <br />
-                            &oplus; protective casings for cameras and equipment <br />
-                            &oplus; and, of course, connection to the “internet of the Solar system” <br />
-                        </p>
-                    </div>
-                    <div className="channel-info-block">
-                        <img className="channel-images" src="./images/channel-image-2.jpg" alt={getElementByLang("channelImage2", context.currentLang)} />
-                        <h3>Contacts for cooperation:</h3>
-                        <p>
-                            If you want to establish contact with the streamer<br />
-                            through collaboration and<br />
-                            interaction projects, <br />
-                            send your sample projects <br />
-                            to the neural network’s <br />
-                            private message for approval: <br />
-                            neuro_activate: 0xAB3F9C2D@moon <br />
-                            &asymp;	&asymp;	&asymp; <br />
-                            for teleportation in a virtual environment:<br />
-                            metaverse:moonland:zone3:x128y45z200<br />
-                            vrchat:worldID:portal7<br />
-                            &asymp;	&asymp;	&asymp; <br />
-                            from your AI assistant to the streamer’s AI agent:<br />
-                            "primary_ai": "neuro_activate_ai_core_v3.2", <br />
-                            "chat_bot": "neuro_activate_chat_bot_v1.8",<br />
-                            "wss://chat.neuro_activate.ai/ws" <br />
-                            "preferred_modes": ["text", "voice", "vr_gesture"]
-                        </p>
-                    </div>
-                    <div className="channel-info-block">
-                        <img className="channel-images" src="./images/channel-image-3.jpg" alt={getElementByLang("channelImage3", context.currentLang)} />
-                        <h3>LunaBoard</h3>
-                        <p>
-                            You can draw in the new game <br />
-                            on a shared canvas for the “CosmoArt‑hub” gallery.<br />
-                            The best works will be drawn: <br />
-                            &otimes; with suspended pigment, <br />
-                            &otimes; ferromagnetic particles, <br />
-                            &otimes; exposure to radiation, <br />
-                            &otimes; by starlight <br />
-                            &otimes; using multidimensional technologies <br />
-                            and delivered by robot to the “CosmoArt‑hub” gallery under a transparent dome <br />
-                            with a unique view of the Earth <br />
-                            by address:  CosmoArtHub.space  &asymp; <br />
-                            CosmoArtHub-gallery.cosmos <br />
-                            You can view all the participants’ works <br />
-                            in our “LunaBoard” group. <br />
-                        </p>
-                    </div>
+                    {renderCards().map(data => (
+                        <div className="channel-info-block">
+                            <img className="channel-images" src={data.image} alt={getElementByLang("channelImage1", context.currentLang)} />
+                            <h3>{data.title}</h3>
+                            <p dangerouslySetInnerHTML={{ __html: data.description }}></p>
+                        </div>
+                    ))}
                 </div>
             </div>
         </>

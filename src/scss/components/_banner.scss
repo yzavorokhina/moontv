@@ -68,9 +68,10 @@
       box-sizing: border-box;
       width: 1139px;
       height: 120px;
-      margin-bottom: 6px;
+   margin-bottom: 6px;
       margin-left: 0;
-      padding: 18px 22px 22px 22px;
+// padding: 18px 18px 22px 22px;
+padding: 18px;
       border-bottom-left-radius: 20px;
       border-bottom-right-radius: 20px;
       background: var(--theme-transparent-banner-btn-bg, rgba(52, 49, 72, 0.2));
