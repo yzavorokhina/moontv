@@ -52,11 +52,11 @@ export default function VerticalMenu({ db, showAll, context }) {
     }
 
     const scrollFunction = () => {
-        const  buttonUp = document.getElementById("buttonUp");
-        const  reactBody = document.getElementById("react-body");
-        const scrollClient = !!reactBody.scrollHeight > reactBody.clientHeight;
+        const buttonUp = document.getElementById("buttonUp");
+        const reactBody = document.getElementById("react-body");
+        // const scrollClient = !!reactBody.scrollHeight > reactBody.clientHeight;
 
-        console.log({ VerticalMenu: 1, scrollFunction: 1, scrollClient, scrollTop: reactBody.scrollTop, scrollHeight: reactBody.scrollHeight, })
+        console.log({ VerticalMenu: 1, scrollFunction: 1, scrollTop: reactBody.scrollTop, scrollHeight: reactBody.scrollHeight, })
         if (reactBody.scrollTop > 20) {
             buttonUp.style.display = "block";
         } else {
@@ -68,14 +68,14 @@ export default function VerticalMenu({ db, showAll, context }) {
         scrollFunction();
         const box1 = document.getElementById("react-body");
 
-        box1.addEventListener('scroll', function () { 
+        box1.addEventListener('scroll', function () {
             scrollFunction();
         });
     }, []);
 
     const handleClick = () => {
-        const  reactBody = document.getElementById("react-body");
-        
+        const reactBody = document.getElementById("react-body");
+
         if ('scrollBehavior' in document.documentElement.style) {
             console.log({ VerticalMenu: 1, handleClick: 1, scrollBehavior: 1 });
             reactBody.scrollTo({
@@ -88,27 +88,30 @@ export default function VerticalMenu({ db, showAll, context }) {
         }
     };
 
-    const closeMenu = () => {
+    const changeMenu = (close) => {
         var openBtn = document.getElementById("openBtn");
-        openBtn.style.display = "block";
-        var closeBtn = document.getElementById("closeBtn");
-        closeBtn.style.display = "none";
-        console.log({ action: "closeMenu" });
-    }
+        const closeBtn = document.getElementById("closeBtn");
+        const menu = document.getElementById("vertical-menu");
+        var buttonUp = document.getElementById("buttonUp");
 
-    const openMenu = () => {
-        var openBtn = document.getElementById("openBtn");
-        openBtn.style.display = "none";
-        var closeBtn = document.getElementById("closeBtn");
-        closeBtn.style.display = "block";
-        console.log({ action: "openMenu" });
+        if (close) {
+            openBtn.style.display = "block";
+            closeBtn.style.display = "none";
+            menu.className = "vertical-menu-closed";
+            buttonUp.className = "buttonUp-close";
+        } else {
+            openBtn.style.display = "none";
+            closeBtn.style.display = "block";
+            menu.className = "vertical-menu-open";
+            buttonUp.className = "buttonUp-open";
+        }
+        console.log({ action: "changeMenu", close });
     }
 
     return (
         <>
-
             <div className="vertical-menu-container" style={{ maxWidth: 222 + 'px' }} >
-                <nav className="vertical-menu" id="vertical-menu">
+                <nav className="vertical-menu-open" id="vertical-menu">
                     <button className="vertical-menu-title">
                         <h6>{getElementByLang("verticalMenuHeader", context.currentLang) || "Recommended"}</h6>
                         <svg className="recomended" width="30px" height="30px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -123,20 +126,18 @@ export default function VerticalMenu({ db, showAll, context }) {
                     <ul>
                         {renderCards().map(data => (
                             <li key={data.channel.id}>
-                                <div className="menu1">
-                                    <div className="menu-stream-cover">
-                                        <a href={data.streamUrl}>
-                                            <img src={data.channel.iconUrl}
-                                                style={{ width: 40 + 'px', height: 40 + 'px' }} alt={data.channel.name} />
+                                <div className="menu-element">
+                                    <a href={data.streamUrl} className="menu-channel-ava">
+                                        <img src={data.channel.iconUrl} title={data.channel.name} alt={data.channel.name} width={40} height={40} />
+                                    </a>
+                                    <span className="menu-live-dot" aria-hidden="true" />
+                                    <div className="menu-channel-info">
+                                        <a href={data.streamUrl} className="vertical-menu-channel-name">
+                                            {truncateByChars(data.channel.name, 12)}
                                         </a>
-                                    </div>
-                                    <div className="menu-stream-live-indicator">
-                                        <span style={{ color: '#E2552D', fontSize: 6 + 'px' }}>&#11044;</span>
-                                    </div>
-
-                                    <div className="menu-stream-info">
-                                        <a href={data.streamUrl}><h6>{truncateByChars(data.channel.name, 12)}</h6></a>
-                                        <a href={data.categoryUrl} className="category-name">{truncateByWords(data.categoryLang.shortName, 3)}</a>
+                                        <a href={data.categoryUrl} className="vertical-menu-category-name">
+                                            {truncateByWords(data.categoryLang.shortName, 3)}
+                                        </a>
                                     </div>
                                 </div>
                             </li>
@@ -146,24 +147,37 @@ export default function VerticalMenu({ db, showAll, context }) {
                     <button id="closeBtn" className="close-open-menu-button"
                         type="button"
                         aria-label="Закрыть меню"
-                        onClick={closeMenu}
+                        onClick={(e) => changeMenu(true, e)}
                     >
-                        <img src={`./images/expand-icon-white.svg`} title={getElementByLang("closeVerticalMenu", context.currentLang) || "Close menu"} />
+                        <img src={`./images/expand-icon-left-${context.currentTheme}.svg`} title={getElementByLang("closeVerticalMenu", context.currentLang) || "Close menu"} />
                     </button>
                     <button id="openBtn" className="close-open-menu-button"
                         type="button"
                         aria-label="Открыть меню"
                         style={{ display: 'none' }}
-                        onClick={openMenu}
+                        onClick={(e) => changeMenu(false, e)}
                     >
-                        <img src={`./images/expand-icon-right-dark.svg`} title={getElementByLang("openVerticalMenu", context.currentLang) || "Open menu"} />
+                        <img src={`./images/expand-icon-right-${context.currentTheme}.svg`} title={getElementByLang("openVerticalMenu", context.currentLang) || "Open menu"} />
                     </button>
 
                 </nav>
 
-                <div id="buttonUpBox" className="buttonUp buttonUp_hide">
-                    <button id="buttonUp" onClick={handleClick}></button>
-                </div>
+                <button id="buttonUp" className="buttonUp-open" onClick={handleClick}>
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M10 17V4M3 10l7-7 7 7" />
+                    </svg>
+                </button>
+
             </div>
         </>
     )

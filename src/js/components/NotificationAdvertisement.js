@@ -11,7 +11,7 @@ export default function NotificationAdvertisement({ context }) {
   useEffect(() => {
     const { setLang, setTheme } = context;
     const element = document.getElementById('notification-advertisement');
-    const buttonUpBox = document.getElementById("buttonUpBox");
+    const buttonUp = document.getElementById("buttonUp");
     const notificationState = getNotificationState();
     
     console.log({ NotificationAdvertisement: 1,  notificationState });
@@ -19,11 +19,11 @@ export default function NotificationAdvertisement({ context }) {
     if (notificationState === states.visible) {
       element.style.visibility = 'visible';
       element.classList.add('fade-in');
-      buttonUpBox.classList.add('banner-visible');
+      buttonUp.classList.add('banner-visible');
     } else {
       element.style.visibility = 'hidden';
       element.classList.add('fade-out');
-      buttonUpBox.classList.remove('banner-visible');
+      buttonUp.classList.remove('banner-visible');
     }
     const currentThemeName = setCurrentTheme();
     setTheme(currentThemeName);
@@ -37,11 +37,11 @@ export default function NotificationAdvertisement({ context }) {
 
   const handleClick = () => {
     const element = document.getElementById('notification-advertisement');
-    const buttonUpBox = document.getElementById("buttonUpBox");
+    const buttonUp = document.getElementById("buttonUp");
     setNotificationHidden();
 
     element.classList.add('fade-out');
-    buttonUpBox.classList.remove('banner-visible');
+    buttonUp.classList.remove('banner-visible');
 
     setTimeout(() => {
       element.style.visibility = 'hidden';
