@@ -44,7 +44,7 @@ export default function Header({ setTheme, currentTheme, currentLang, setLang, c
                             <img id="site-logo" src={`./images/logo-moon-header-${currentTheme}.png`} alt="Moon.TV" title="Moon.TV"
                                 className="logo-icon" />
                         </a>
-                        <h1 id="logo-text" className="logo-text">Saturn.tv</h1>
+                        <h1 id="logo-text" className="logo-text">Moon.tv</h1>
                     </div>
                     <div className="container-menu">
                         <button className="menu-button"

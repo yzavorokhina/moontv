@@ -81,7 +81,7 @@ export default function Chat({ context, currentLang }) {
             <div className="channel-name">orignMasteR</div>
             <div className="message-content">Topic of the day: game concept development
               game concept development, game concept development, game concept ...</div>
-            <div className="message-time">10:00 Time on Saturn</div>
+            <div className="message-time">10:00 LTC</div>
           </div>
         </div>
 
